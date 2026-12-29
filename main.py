@@ -1,11 +1,17 @@
 from pydantic import BaseModel,Field,EmailStr,field_validator,computed_field,ConfigDict
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi import FastAPI, HTTPException, Query ,Path ,Depends 
 from typing import Annotated,Optional
 from playground1 import Student,SessionLocal
 from sqlalchemy.orm import Session
 
 app = FastAPI()
-
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"]
+)
 class StudentCreate(BaseModel):
 
     id     : Annotated[str, Field(...,description="id of the student",examples=["S001"])]
